@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export const repository = 'https://github.com/rakmaster/wordmill';
 
 /** The current Wordmill release. Update `version` when a new release is published. */
-const version = '0.2.0';
+const version = '0.3.1';
 export const release = {
     version,
     download: `${repository}/releases/download/v${version}/Wordmill-${version}-macos.zip`,
