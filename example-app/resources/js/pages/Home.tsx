@@ -33,6 +33,10 @@ const features = [
         body: 'The status bar tracks your word count and an estimated page count, leaving the front matter out of both.',
     },
     {
+        title: 'Saved as you go',
+        body: 'Once a book has a file, Wordmill saves it a few seconds after you change it and whenever you switch to another app. A crash or power cut never leaves a half-written book.',
+    },
+    {
         title: 'Markdown in, Markdown out',
         body: 'Import a Markdown or plain-text draft into an outline, and export the finished book back to either.',
     },
@@ -102,7 +106,7 @@ function Features() {
             <div className="mx-auto max-w-6xl px-6 py-20">
                 <SectionHeading eyebrow="Features" title="Everything a long manuscript needs" />
 
-                <div className="mt-12 grid gap-px overflow-hidden rounded-lg bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-12 grid gap-px overflow-hidden rounded-lg bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
                     {features.map((feature) => (
                         <article key={feature.title} className="flex flex-col gap-2 bg-paper p-6">
                             <h3 className="font-serif text-xl font-semibold">{feature.title}</h3>
