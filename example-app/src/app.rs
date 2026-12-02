@@ -1,4 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
+use laravel::head::{Head, Icon, ImageType, OgType, Robots, TwitterCard};
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
@@ -11,6 +12,24 @@ pub fn configure() -> ApplicationBuilder {
         .with_schema(laravel::db::schema!("database/schema"))
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
+        })
+        .with_head(|head, config| {
+            head.defaults(
+                Head::new()
+                    .description(
+                        "Wordmill is a desktop app for writing novels: outline, manuscript, \
+                         characters and an ebook preview in one window, built in Rust.",
+                    )
+                    .canonical()
+                    .og_type(OgType::Website)
+                    .og_site_name(&config.app.name)
+                    .twitter_card(TwitterCard::SummaryLargeImage)
+                    .theme_color("#f4eee2")
+                    .icon(Icon::new("/favicon.png").mime(ImageType::Png))
+                    .apple_touch_icon(Icon::new("/apple-touch-icon.png").sizes("180x180")),
+            );
+
+            head.errors(Head::new().robots([Robots::NoIndex, Robots::Follow]));
         })
         .with_routing(|routing, _| {
             routing

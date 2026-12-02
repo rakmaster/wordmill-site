@@ -10,5 +10,14 @@
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-serif: 'Crimson Text', ui-serif, Georgia, serif;
+
+    /* Watercolor palette taken from the splash: parchment sky, ink, sail rust, slate cloud. */
+    --color-paper: #f4eee2;
+    --color-paper-deep: #e9dfcb;
+    --color-ink: #2b2622;
+    --color-ink-soft: #5d554c;
+    --color-rust: #a3462a;
+    --color-rust-deep: #843722;
+    --color-slate: #4d6a78;
 }
