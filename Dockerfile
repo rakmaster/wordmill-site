@@ -9,6 +9,8 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends nodejs \
  && rm -rf /var/lib/apt/lists/*
 
+RUN rustup component add clippy rustfmt
+
 # Laravel CLI (installs to ~/.laravel/bin)
 ENV LARAVEL_CLI_NO_MODIFY_PATH=1
 RUN curl -fsSL https://laravel.com/install.sh | sh
