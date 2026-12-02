@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    working_dir: /workspace/example-app
+    volumes:
+      - ./:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-target:/cargo-target
+    environment:
+      CARGO_TARGET_DIR: /cargo-target
+      DATABASE_URL: postgres://postgres:postgres@db/laravel
+      DB_CONNECTION: postgres
+      VITE_DEV_HOST: 0.0.0.0
+    ports:
+      - "8000:8000"   # app
+      - "5173:5173"   # vite dev server
+    depends_on:
+      db:
+        condition: service_healthy
+    tty: true
+    stdin_open: true
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: laravel
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  cargo-registry:
+  cargo-target:
+  pgdata:
