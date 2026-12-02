@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
+import SiteLink from '../components/SiteLink';
 import type { ReactNode } from 'react';
 
-import SiteLayout, { repository } from '../layouts/SiteLayout';
+import SiteLayout, { release, repository } from '../layouts/SiteLayout';
 
 const features = [
     {
@@ -73,12 +73,12 @@ function Hero() {
                     >
                         Get Wordmill
                     </a>
-                    <Link
+                    <SiteLink
                         href="/features"
                         className="rounded-full px-6 py-3 font-medium text-ink ring-1 ring-ink/15 transition hover:ring-ink/40"
                     >
                         See what it does
-                    </Link>
+                    </SiteLink>
                 </div>
             </div>
 
@@ -211,28 +211,55 @@ function GetWordmill() {
             <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-5">
                     <p className="text-sm font-medium tracking-[0.18em] text-[#e08a63] uppercase">Get Wordmill</p>
-                    <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Build it from source.</h2>
+                    <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Download for macOS.</h2>
                     <p className="max-w-lg leading-relaxed text-paper/75">
-                        The source code is on GitHub. With a recent stable Rust toolchain, clone the repository and run
-                        it. macOS gets native menus. Other platforms use menus inside the window.
+                        Version {release.version}, for Apple silicon and Intel Macs running macOS 11 or later. Unzip it
+                        and drag Wordmill to your Applications folder.
                     </p>
-                    <div>
+                    <div className="max-w-lg rounded-lg bg-[#e08a63]/10 px-4 py-3 text-sm leading-relaxed text-paper/85 ring-1 ring-[#e08a63]/40">
+                        <span className="font-semibold text-[#e08a63]">Early version.</span> Wordmill is pre-1.0, so
+                        features, screens and the book file format may still change between releases. Keep backups of
+                        your books; History in the app keeps saved versions alongside them.
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
                         <a
-                            href={repository}
+                            href={release.download}
                             className="inline-block rounded-full bg-paper px-6 py-3 font-medium text-ink transition hover:bg-white"
                         >
-                            View on GitHub
+                            Download Wordmill {release.version}
+                        </a>
+                        <a
+                            href={release.notes}
+                            className="rounded-full px-6 py-3 font-medium text-paper ring-1 ring-paper/25 transition hover:ring-paper/60"
+                        >
+                            What’s new
                         </a>
                     </div>
+                    <p className="max-w-lg text-sm leading-relaxed text-paper/60">
+                        Wordmill isn’t signed by Apple yet, so the first time you open it, right-click the app and
+                        choose <span className="text-paper/90">Open</span>. Earlier versions are on the{' '}
+                        <a
+                            href={release.all}
+                            className="underline decoration-paper/30 underline-offset-4 hover:decoration-paper"
+                        >
+                            releases page
+                        </a>
+                        .
+                    </p>
                 </div>
 
-                <pre className="overflow-x-auto rounded-lg bg-black/40 p-6 font-mono text-sm leading-7 text-paper/90 ring-1 ring-paper/10">
-                    <code>
-                        <span className="text-paper/40">$ </span>git clone {repository}.git{'\n'}
-                        <span className="text-paper/40">$ </span>cd wordmill{'\n'}
-                        <span className="text-paper/40">$ </span>cargo run --release
-                    </code>
-                </pre>
+                <div className="flex flex-col gap-3">
+                    <p className="text-sm text-paper/60">
+                        Or build it from source on any platform, with a recent stable Rust toolchain:
+                    </p>
+                    <pre className="overflow-x-auto rounded-lg bg-black/40 p-6 font-mono text-sm leading-7 text-paper/90 ring-1 ring-paper/10">
+                        <code>
+                            <span className="text-paper/40">$ </span>git clone {repository}.git{'\n'}
+                            <span className="text-paper/40">$ </span>cd wordmill{'\n'}
+                            <span className="text-paper/40">$ </span>cargo run --release
+                        </code>
+                    </pre>
+                </div>
             </div>
         </section>
     );
