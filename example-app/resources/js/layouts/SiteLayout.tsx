@@ -3,6 +3,15 @@ import type { ReactNode } from 'react';
 
 export const repository = 'https://github.com/rakmaster/wordmill';
 
+/** The current Wordmill release. Update `version` when a new release is published. */
+const version = '0.2.0';
+export const release = {
+    version,
+    download: `${repository}/releases/download/v${version}/Wordmill-${version}-macos.zip`,
+    notes: `${repository}/releases/tag/v${version}`,
+    all: `${repository}/releases`,
+};
+
 export default function SiteLayout({ children }: { children: ReactNode }) {
     return (
         <div className="min-h-screen bg-paper font-sans text-ink antialiased selection:bg-rust/20">
