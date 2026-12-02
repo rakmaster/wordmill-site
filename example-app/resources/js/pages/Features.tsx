@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import SiteLink from '../components/SiteLink';
 import { useState } from 'react';
 
 import SiteLayout from '../layouts/SiteLayout';
@@ -141,12 +141,12 @@ export default function Features() {
             <section className="border-t border-ink/10">
                 <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-16 md:flex-row md:items-center">
                     <h2 className="font-serif text-4xl font-semibold">Ready to start writing?</h2>
-                    <Link
+                    <SiteLink
                         href="/#get"
                         className="rounded-full bg-rust px-6 py-3 font-medium text-paper shadow-sm transition hover:bg-rust-deep"
                     >
                         Get Wordmill
-                    </Link>
+                    </SiteLink>
                 </div>
             </section>
         </SiteLayout>

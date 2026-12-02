@@ -1,0 +1,69 @@
+{
+  "_SiteLayout-CbTRf9sU.js": {
+    "file": "assets/SiteLayout-CbTRf9sU.js",
+    "name": "SiteLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_jsx-runtime-BZi9cxqW.js"
+    ]
+  },
+  "_jsx-runtime-BZi9cxqW.js": {
+    "file": "assets/jsx-runtime-BZi9cxqW.js",
+    "name": "jsx-runtime",
+    "imports": [
+      "_rolldown-runtime-WkwZ5CU-.js"
+    ]
+  },
+  "_rolldown-runtime-WkwZ5CU-.js": {
+    "file": "assets/rolldown-runtime-WkwZ5CU-.js",
+    "name": "rolldown-runtime"
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-B9w2qL09.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-WkwZ5CU-.js"
+    ],
+    "dynamicImports": [
+      "resources/js/pages/Error.tsx",
+      "resources/js/pages/Features.tsx",
+      "resources/js/pages/Home.tsx"
+    ],
+    "css": [
+      "assets/app-P0pVkYvs.css"
+    ]
+  },
+  "resources/js/pages/Error.tsx": {
+    "file": "assets/Error-DwT5qTuL.js",
+    "name": "Error",
+    "src": "resources/js/pages/Error.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BZi9cxqW.js"
+    ]
+  },
+  "resources/js/pages/Features.tsx": {
+    "file": "assets/Features-C0OuMwKc.js",
+    "name": "Features",
+    "src": "resources/js/pages/Features.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-WkwZ5CU-.js",
+      "_SiteLayout-CbTRf9sU.js",
+      "resources/js/app.tsx",
+      "_jsx-runtime-BZi9cxqW.js"
+    ]
+  },
+  "resources/js/pages/Home.tsx": {
+    "file": "assets/Home-BKzTG2_X.js",
+    "name": "Home",
+    "src": "resources/js/pages/Home.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteLayout-CbTRf9sU.js",
+      "_jsx-runtime-BZi9cxqW.js"
+    ]
+  }
+}

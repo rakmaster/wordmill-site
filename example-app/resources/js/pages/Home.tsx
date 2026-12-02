@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import SiteLink from '../components/SiteLink';
 import type { ReactNode } from 'react';
 
 import SiteLayout, { release, repository } from '../layouts/SiteLayout';
@@ -73,12 +73,12 @@ function Hero() {
                     >
                         Get Wordmill
                     </a>
-                    <Link
+                    <SiteLink
                         href="/features"
                         className="rounded-full px-6 py-3 font-medium text-ink ring-1 ring-ink/15 transition hover:ring-ink/40"
                     >
                         See what it does
-                    </Link>
+                    </SiteLink>
                 </div>
             </div>
 

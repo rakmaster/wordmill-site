@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import SiteLink from '../components/SiteLink';
 import type { ReactNode } from 'react';
 
 export const repository = 'https://github.com/rakmaster/wordmill';
@@ -16,22 +16,22 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     return (
         <div className="min-h-screen bg-paper font-sans text-ink antialiased selection:bg-rust/20">
             <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-                <Link href="/" className="font-serif text-2xl font-semibold tracking-tight">
+                <SiteLink href="/" className="font-serif text-2xl font-semibold tracking-tight">
                     Wordmill
-                </Link>
+                </SiteLink>
                 <nav className="flex items-center gap-6 text-sm text-ink-soft">
-                    <Link href="/features" className="hidden hover:text-ink sm:inline">
+                    <SiteLink href="/features" className="hidden hover:text-ink sm:inline">
                         Features
-                    </Link>
-                    <Link href="/features#audio" className="hidden hover:text-ink sm:inline">
+                    </SiteLink>
+                    <SiteLink href="/features#audio" className="hidden hover:text-ink sm:inline">
                         Audio
-                    </Link>
-                    <Link
+                    </SiteLink>
+                    <SiteLink
                         href="/#get"
                         className="rounded-full border border-ink/15 px-4 py-1.5 font-medium text-ink transition hover:border-ink/40"
                     >
                         Get Wordmill
-                    </Link>
+                    </SiteLink>
                 </nav>
             </header>
 
