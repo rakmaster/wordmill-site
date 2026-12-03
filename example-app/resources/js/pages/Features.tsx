@@ -104,6 +104,19 @@ const features: Feature[] = [
         screenshot: { file: 'spellcheck', alt: 'A misspelled word with spelling suggestions in a right-click menu' },
     },
     {
+        id: 'grammar',
+        eyebrow: 'Grammar',
+        title: 'Grammar checking, built in and offline.',
+        body: 'Wordmill checks your grammar as you write, with no subscription, account or browser extension. The checker runs on your computer, so your manuscript is never uploaded.',
+        points: [
+            'Doubled words, a / an mix-ups, stray capitals, wrong plurals, doubled spaces and unclosed quotes are underlined in blue, separate from spelling.',
+            'Right-click a problem to see what’s wrong and apply a fix, ignore it for the session, or turn that check off.',
+            'Tuned for fiction: style advice is left out, and so are checks that trip over dialogue. Your character and place names are never flagged.',
+            'Turn grammar checking off, or turn individual checks back on, in Settings.',
+        ],
+        note: 'Grammar checking is powered by Harper, an open-source grammar checker.',
+    },
+    {
         id: 'audio',
         eyebrow: 'Audio',
         title: 'Hear the book in your characters’ voices.',
