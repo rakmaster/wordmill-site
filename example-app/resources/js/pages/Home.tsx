@@ -17,8 +17,8 @@ const features = [
         body: 'Keep character sheets with portraits and background entries beside the manuscript, and find every mention from the editor.',
     },
     {
-        title: 'Spellcheck that knows your cast',
-        body: 'An offline dictionary that recognizes your character and place names, suggests fixes on right-click and handles possessives properly.',
+        title: 'Spelling and grammar, checked offline',
+        body: 'Grammar checking is built in, not a subscription add-on. Spelling and grammar mistakes are underlined as you type and fixed with a right-click. Your character and place names are never flagged, and not a word leaves your computer.',
     },
     {
         title: 'Front matter, done',
@@ -67,7 +67,7 @@ function Hero() {
                 </h1>
                 <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
                     Wordmill keeps your outline, manuscript, characters and world notes side by side, shows the book the
-                    way readers will see it, and, with an ElevenLabs subscription, can turn your dialogue into a
+                    way readers will see it, checks your spelling and grammar without sending a word anywhere, and, with an ElevenLabs subscription, can turn your dialogue into a
                     full-cast audiobook draft. A native desktop app, built in Rust.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
