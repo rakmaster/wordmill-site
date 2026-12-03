@@ -3,12 +3,10 @@ import type { ReactNode } from 'react';
 
 export const repository = 'https://github.com/rakmaster/wordmill';
 
-/** The current Wordmill release. Update `version` when a new release is published. */
-const version = '0.3.1';
+/** Always the latest published release, so the site needn't change with each one. */
 export const release = {
-    version,
-    download: `${repository}/releases/download/v${version}/Wordmill-${version}-macos.zip`,
-    notes: `${repository}/releases/tag/v${version}`,
+    download: `${repository}/releases/latest/download/Wordmill-macos.zip`,
+    changelog: `${repository}/blob/main/CHANGELOG.md`,
     all: `${repository}/releases`,
 };
 
