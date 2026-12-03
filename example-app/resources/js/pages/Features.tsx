@@ -9,7 +9,7 @@ interface Feature {
     title: string;
     body: string;
     points: string[];
-    screenshot: { file: string; alt: string };
+    screenshot?: { file: string; alt: string };
     note?: string;
 }
 
@@ -42,6 +42,19 @@ const features: Feature[] = [
             'Double-click a page to jump back to it in the editor.',
         ],
         screenshot: { file: 'format', alt: 'The Format tab showing ebook pages on an e-reader with page thumbnails' },
+    },
+    {
+        id: 'import-export',
+        eyebrow: 'Import & Export',
+        title: 'Bring your draft in. Send the book out.',
+        body: 'Start from the manuscript you already have, and finish with the files that stores, printers, agents and editors ask for.',
+        points: [
+            'Open a Word (.docx) or LibreOffice (.odt) manuscript as a new book. Its headings become parts and chapters, and italics, bold, lists and scene breaks come with it.',
+            'Export an EPUB 3 ebook laid out like the Format tab, for Apple Books, Kobo, Google Play Books and Kindle.',
+            'Export a PDF: a reading copy at Letter or A4, or a print-ready interior from 5 × 8 to 6 × 9 inches with mirrored margins, running heads and embedded fonts.',
+            'Export a Word or ODT manuscript in standard manuscript format, with your contact details on the title page.',
+            'Markdown and plain text work both ways.',
+        ],
     },
     {
         id: 'front-matter',
@@ -118,7 +131,7 @@ export default function Features() {
                     A closer look at Wordmill.
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-                    From the first outline to a finished ebook layout and an audiobook draft. The book in these
+                    From the first outline to a finished ebook, a print-ready PDF and an audiobook draft. The book in these
                     screenshots is a sample made for this page.
                 </p>
                 <nav className="mt-8 flex flex-wrap gap-2 text-sm">
@@ -180,7 +193,7 @@ function FeatureSection({ feature, shaded }: { feature: Feature; shaded: boolean
                     </div>
                 </div>
 
-                <Screenshot file={feature.screenshot.file} alt={feature.screenshot.alt} />
+                {feature.screenshot && <Screenshot file={feature.screenshot.file} alt={feature.screenshot.alt} />}
             </div>
         </section>
     );

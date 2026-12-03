@@ -37,8 +37,8 @@ const features = [
         body: 'Once a book has a file, Wordmill saves it a few seconds after you change it and whenever you switch to another app. A crash or power cut never leaves a half-written book.',
     },
     {
-        title: 'Markdown in, Markdown out',
-        body: 'Import a Markdown or plain-text draft into an outline, and export the finished book back to either.',
+        title: 'Bring it in, send it out',
+        body: 'Open a Word or LibreOffice manuscript with its chapters intact. Export an EPUB ebook, a print-ready PDF, or a Word or ODT manuscript for agents and editors.',
     },
 ];
 

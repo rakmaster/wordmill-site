@@ -13,6 +13,7 @@ pub fn home() -> Head {
 pub fn features() -> Head {
     Head::new().title("Features").description(
         "A closer look at Wordmill: outline and manuscript editing, ebook layout preview, \
-         front matter, character and world notes, spellcheck and audiobook drafts.",
+         Word and ODT import, EPUB, PDF and manuscript export, front matter, character \
+         and world notes, spellcheck and audiobook drafts.",
     )
 }
