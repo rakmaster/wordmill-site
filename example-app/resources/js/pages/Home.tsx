@@ -217,8 +217,8 @@ function GetWordmill() {
                     <p className="text-sm font-medium tracking-[0.18em] text-[#e08a63] uppercase">Get Wordmill</p>
                     <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Download for macOS.</h2>
                     <p className="max-w-lg leading-relaxed text-paper/75">
-                        Version {release.version}, for Apple silicon and Intel Macs running macOS 11 or later. Unzip it
-                        and drag Wordmill to your Applications folder.
+                        The latest version, for Apple silicon and Intel Macs running macOS 11 or later. Unzip it and
+                        drag Wordmill to your Applications folder.
                     </p>
                     <div className="max-w-lg rounded-lg bg-[#e08a63]/10 px-4 py-3 text-sm leading-relaxed text-paper/85 ring-1 ring-[#e08a63]/40">
                         <span className="font-semibold text-[#e08a63]">Early version.</span> Wordmill is pre-1.0, so
@@ -230,10 +230,10 @@ function GetWordmill() {
                             href={release.download}
                             className="inline-block rounded-full bg-paper px-6 py-3 font-medium text-ink transition hover:bg-white"
                         >
-                            Download Wordmill {release.version}
+                            Download Wordmill
                         </a>
                         <a
-                            href={release.notes}
+                            href={release.changelog}
                             className="rounded-full px-6 py-3 font-medium text-paper ring-1 ring-paper/25 transition hover:ring-paper/60"
                         >
                             What’s new
