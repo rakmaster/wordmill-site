@@ -38,12 +38,20 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             <footer className="border-t border-ink/10">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-ink-soft sm:flex-row">
                     <span className="font-serif text-lg text-ink">Wordmill</span>
-                    <a
-                        href={repository}
-                        className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
-                    >
-                        Source on GitHub
-                    </a>
+                    <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                        <a
+                            href={`${repository}/issues/new?template=bug.yml`}
+                            className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
+                        >
+                            Report a problem
+                        </a>
+                        <a
+                            href={repository}
+                            className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
+                        >
+                            Source on GitHub
+                        </a>
+                    </nav>
                 </div>
             </footer>
         </div>

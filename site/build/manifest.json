@@ -1,6 +1,6 @@
 {
-  "_SiteLayout-CIZcY4AW.js": {
-    "file": "assets/SiteLayout-CIZcY4AW.js",
+  "_SiteLayout-DFZGq5iQ.js": {
+    "file": "assets/SiteLayout-DFZGq5iQ.js",
     "name": "SiteLayout",
     "imports": [
       "resources/js/app.tsx",
@@ -19,7 +19,7 @@
     "name": "rolldown-runtime"
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-NLTwoRhL.js",
+    "file": "assets/app-B-EJA6Qj.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -32,7 +32,7 @@
       "resources/js/pages/Home.tsx"
     ],
     "css": [
-      "assets/app-DPdSN1iM.css"
+      "assets/app-7yFe4fR8.css"
     ]
   },
   "resources/js/pages/Error.tsx": {
@@ -45,24 +45,24 @@
     ]
   },
   "resources/js/pages/Features.tsx": {
-    "file": "assets/Features-Dyf4O-VT.js",
+    "file": "assets/Features-D3Y5aode.js",
     "name": "Features",
     "src": "resources/js/pages/Features.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-WkwZ5CU-.js",
-      "_SiteLayout-CIZcY4AW.js",
+      "_SiteLayout-DFZGq5iQ.js",
       "resources/js/app.tsx",
       "_jsx-runtime-BZi9cxqW.js"
     ]
   },
   "resources/js/pages/Home.tsx": {
-    "file": "assets/Home-DUOCs90D.js",
+    "file": "assets/Home-CtpfwrX8.js",
     "name": "Home",
     "src": "resources/js/pages/Home.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_SiteLayout-CIZcY4AW.js",
+      "_SiteLayout-DFZGq5iQ.js",
       "_jsx-runtime-BZi9cxqW.js"
     ]
   }
