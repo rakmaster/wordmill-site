@@ -12,9 +12,9 @@ SITE_URL="${1:?Usage: scripts/export-static.sh <site url, e.g. https://wordmill.
 SITE_URL="${SITE_URL%/}"
 # Production only answers requests for the APP_URL host...
 SITE_HOST="${SITE_URL#*://}"
-OUT="$(cd .. && pwd)/site"
+DEST="$(cd .. && pwd)/site"
 PORT=8090
-PAGES="/ /features"
+PAGES="/ /features /how-to /how-to/writing /how-to/formatting /how-to/import-export /how-to/export-pdf /how-to/audio /how-to/versions /how-to/reporting"
 
 if [ -f public/hot ]; then
     echo "Stop 'laravel dev' first: public/hot makes pages load assets from the Vite dev server." >&2
@@ -25,19 +25,25 @@ echo "Building frontend assets and SSR bundle..."
 VITE_STATIC_EXPORT=true npm run --silent build:ssr > /dev/null
 
 echo "Building the app..."
-cargo build --quiet
+cargo build --quiet --locked
 
+OUT=$(mktemp -d "${DEST%/*}/.site-export.XXXXXX")
+SSR_PID=
+APP_PID=
 cleanup() {
-    kill "$SSR_PID" "$APP_PID" 2> /dev/null || true
+    if [ -n "$SSR_PID" ]; then kill "$SSR_PID" 2> /dev/null || true; fi
+    if [ -n "$APP_PID" ]; then kill "$APP_PID" 2> /dev/null || true; fi
+    if [ -d "$OUT" ]; then rm -rf "$OUT"; fi
 }
 trap cleanup EXIT INT TERM
 
 node bootstrap/ssr/app.js > /tmp/export-ssr.log 2>&1 &
 SSR_PID=$!
 
-APP_ENV=production APP_DEBUG=false INERTIA_SSR=true APP_URL="$SITE_URL" \
+APP_NAME=Wordmill APP_ENV=production APP_DEBUG=false INERTIA_SSR=true APP_URL="$SITE_URL"\
+    APP_KEY="base64:$(openssl rand -base64 32)" SESSION_DRIVER=memory \
     SERVER_HOST=127.0.0.1 SERVER_PORT=$PORT \
-    cargo run --quiet > /tmp/export-app.log 2>&1 &
+    cargo run --quiet --locked > /tmp/export-app.log 2>&1 &
 APP_PID=$!
 
 echo "Waiting for the app..."
@@ -51,11 +57,9 @@ until curl -fs "http://127.0.0.1:$PORT/up" > /dev/null; do
     sleep 1
 done
 
-rm -rf "$OUT"
-mkdir -p "$OUT"
-
 for page in $PAGES; do
     if [ "$page" = "/" ]; then file="index.html"; else file="${page#/}.html"; fi
+    mkdir -p "$OUT/$(dirname "$file")"
     echo "  $page -> site/$file"
     curl -fs -H "Host: $SITE_HOST" "http://127.0.0.1:$PORT$page" -o "$OUT/$file"
 done
@@ -64,7 +68,10 @@ echo "  404 -> site/404.html"
 curl -s -H "Host: $SITE_HOST" "http://127.0.0.1:$PORT/__static-export-not-found" -o "$OUT/404.html"
 
 # The export talks to the app over plain HTTP, so absolute URLs need the site's real scheme...
-sed -i -e "s#http://$SITE_HOST#$SITE_URL#g" -e "s#http:\\\\/\\\\/$SITE_HOST#https:\\\\/\\\\/$SITE_HOST#g" "$OUT"/*.html
+find "$OUT" -name '*.html' | while IFS= read -r file; do
+    sed -e "s#http://$SITE_HOST#$SITE_URL#g" -e "s#http:\\/\\/$SITE_HOST#https:\\/\\/$SITE_HOST#g" "$file" > "$file.tmp"
+    mv "$file.tmp" "$file"
+done
 
 tar -C public --exclude=hot -cf - . | tar -C "$OUT" -xf -
 
@@ -80,4 +87,6 @@ cat > "$OUT/vercel.json" << 'EOF'
 }
 EOF
 
-echo "Done: $(find "$OUT" -type f | wc -l | tr -d ' ') files in $OUT"
+rm -rf "$DEST"
+mv "$OUT" "$DEST"
+echo "Done: $(find "$DEST" -type f | wc -l | tr -d ' ') files in $DEST"

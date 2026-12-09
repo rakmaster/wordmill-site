@@ -215,7 +215,7 @@ function GetWordmill() {
             <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-5">
                     <p className="text-sm font-medium tracking-[0.18em] text-[#e08a63] uppercase">Get Wordmill</p>
-                    <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Download for macOS.</h2>
+                    <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Download Wordmill.</h2>
                     <p className="max-w-lg leading-relaxed text-paper/75">
                         The latest version, for Apple silicon and Intel Macs running macOS 11 or later. Unzip it and
                         drag Wordmill to your Applications folder.
@@ -230,7 +230,13 @@ function GetWordmill() {
                             href={release.download}
                             className="inline-block rounded-full bg-paper px-6 py-3 font-medium text-ink transition hover:bg-white"
                         >
-                            Download Wordmill
+                            macOS
+                        </a>
+                        <a href={release.windows} className="rounded-full bg-paper px-6 py-3 font-medium text-ink">
+                            Windows x64
+                        </a>
+                        <a href={release.linux} className="rounded-full bg-paper px-6 py-3 font-medium text-ink">
+                            Linux x64
                         </a>
                         <a
                             href={release.changelog}
