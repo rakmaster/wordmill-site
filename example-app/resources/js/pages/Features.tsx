@@ -22,7 +22,7 @@ const features: Feature[] = [
         points: [
             'Drag sections to rearrange them, collapse the parts you are not working on, and let chapter numbers follow.',
             'Write one section at a time, with bold, italic, underline, headings and lists.',
-            'An icon rail switches between Text, Characters, Background and Audio setup.',
+            'An icon rail switches between Text, Cards, Characters, Background, Timeline, Plot and Versions. Text includes Edit, Format and Audio.',
             'The status bar keeps a running word count and an estimated page count.',
         ],
         screenshot: {
@@ -39,7 +39,7 @@ const features: Feature[] = [
             'Preview on a phone, e-reader or tablet, at small, medium or large text.',
             'Every part and chapter starts on a new screen, and lone first or last lines are avoided.',
             'Set the body font, chapter heading style, heading alignment, scene-break symbol, first-paragraph style and justification. The style is saved with the book.',
-            'Double-click a page to jump back to it in the editor.',
+            'Format selected text directly in the preview, or double-click a page to open the section in Edit.',
         ],
         screenshot: { file: 'format', alt: 'The Format tab showing ebook pages on an e-reader with page thumbnails' },
     },
@@ -53,7 +53,7 @@ const features: Feature[] = [
             'Export an EPUB 3 ebook laid out like the Format tab, for Apple Books, Kobo, Google Play Books and Kindle.',
             'Export a PDF: a reading copy at Letter or A4, or a print-ready interior from 5 × 8 to 6 × 9 inches with mirrored margins, running heads and embedded fonts.',
             'Export a Word or ODT manuscript in standard manuscript format, with your contact details on the title page.',
-            'Markdown and plain text work both ways.',
+            'Import outlines and notes from Markdown or plain text, and export manuscripts in either format.',
         ],
     },
     {
@@ -133,6 +133,41 @@ const features: Feature[] = [
             alt: 'The Review and generate page, with dialogue lines attributed to characters',
         },
     },
+    {
+        id: 'cards', eyebrow: 'Cards', title: 'Rearrange the book by synopsis.',
+        body: 'Chapter and scene cards show the outline as a board. Drag cards to move sections and double-click to open them.',
+        points: ['Choose a card size and color by status, point of view, or plotline.', 'Use section status, POV, labels, and plotline filters across the outline and cards.'],
+        screenshot: { file: 'cards', alt: 'Chapter cards grouped by part' },
+    },
+    {
+        id: 'timeline', eyebrow: 'Timeline', title: 'See what happens when.',
+        body: 'Place scenes and offstage events in story order independently of the manuscript.',
+        points: ['Set times in your own words, link events to a section, and drag moments into chronological order.'],
+        screenshot: { file: 'timeline', alt: 'Timeline showing chapters and offstage events' },
+    },
+    {
+        id: 'plot', eyebrow: 'Plot', title: 'Track the threads across scenes.',
+        body: 'Plotlines tracks story threads in a section-by-section grid. Snowflake takes you from a premise to characters and scenes.',
+        points: ['Add plotline membership and notes per section.', 'Record facts, track appearances and run story checks for name variations and conflicting facts.'],
+        screenshot: { file: 'plot', alt: 'Plotline grid and the Snowflake tab' },
+    },
+    {
+        id: 'sessions', eyebrow: 'Focus & writing sessions', title: 'Make space for the next page.',
+        body: 'Focus View keeps the current section and synopsis in view. Open the outline or formatting when you need it.',
+        points: ['Use Find & Replace across the book and keep inline notes out of exports.', 'Open the word count for an optional length target, deadline, writing log and timed sprint.'],
+        screenshot: { file: 'focus', alt: 'Focus View with the manuscript centered' },
+    },
+    {
+        id: 'versions', eyebrow: 'Versions', title: 'Go back to an earlier draft.',
+        body: 'Save named versions, or use the automatic snapshot Wordmill keeps before the first save each day.',
+        points: ['Compare saved and current text side by side.', 'Restore one section or the whole book, or open an old version as a separate copy.', 'Wordmill saves edits automatically and keeps the project on your device.'],
+        screenshot: { file: 'history', alt: 'Saved and current manuscript compared side by side' },
+    },
+    {
+        id: 'help', eyebrow: 'Help', title: 'Find the next step.',
+        body: 'Start with the in-app walkthrough, use contextual help in Settings and workspace panels, or open the web guides from Help.',
+        points: ['Check for updates in Settings or use Help to report a problem.'],
+    },
 ];
 
 export default function Features() {
@@ -160,6 +195,9 @@ export default function Features() {
                 </nav>
             </section>
 
+            <div className="mx-auto max-w-6xl px-6 pb-8">
+                <SiteLink href="/how-to" className="font-medium text-rust underline">Browse the how-to guides</SiteLink>
+            </div>
             {features.map((feature, index) => (
                 <FeatureSection key={feature.id} feature={feature} shaded={index % 2 === 1} />
             ))}
