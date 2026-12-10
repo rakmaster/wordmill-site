@@ -88,8 +88,13 @@ export default function HowTo() {
                         </ol>
                         {guide.image && <img className="mt-10 w-full rounded-xl ring-1 ring-ink/10" src={`/images/features/${guide.image}.png`} alt={guide.title} />}
                         {slug === 'reporting' && (
-                            <div className="mt-8 flex flex-wrap gap-5">
-                                <a className="text-rust underline" href={`${repository}/issues/new?template=bug.yml`}>Open the report form</a>
+                            <div className="mt-8 space-y-4">
+                                <a className="text-rust underline" href={`${repository}/issues/new?template=bug.yml`}>Open the GitHub report form</a>
+                                <p className="text-ink-soft">
+                                    If you don’t have a GitHub account, email{' '}
+                                    <a className="text-rust underline" href="mailto:support@wordmill.app?subject=Wordmill%20problem">support@wordmill.app</a>.
+                                    Include your Wordmill version, operating system, and the steps to reproduce the problem.
+                                </p>
                             </div>
                         )}
                     </>
