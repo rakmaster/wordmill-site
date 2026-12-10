@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 
+import ReportForm from '../components/ReportForm';
 import SiteLink from '../components/SiteLink';
 import SiteLayout, { repository } from '../layouts/SiteLayout';
 
@@ -90,11 +91,7 @@ export default function HowTo() {
                         {slug === 'reporting' && (
                             <div className="mt-8 space-y-4">
                                 <a className="text-rust underline" href={`${repository}/issues/new?template=bug.yml`}>Open the GitHub report form</a>
-                                <p className="text-ink-soft">
-                                    If you don’t have a GitHub account, email{' '}
-                                    <a className="text-rust underline" href="mailto:support@wordmill.app?subject=Wordmill%20problem">support@wordmill.app</a>.
-                                    Include your Wordmill version, operating system, and the steps to reproduce the problem.
-                                </p>
+                                <ReportForm />
                             </div>
                         )}
                     </>

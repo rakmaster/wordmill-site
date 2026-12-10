@@ -75,6 +75,8 @@ done
 
 tar -C public --exclude=hot -cf - . | tar -C "$OUT" -xf -
 
+cp -R vercel/api "$OUT/api"
+
 cat > "$OUT/vercel.json" << 'EOF'
 {
     "cleanUrls": true,
