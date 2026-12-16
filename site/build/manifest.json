@@ -1,6 +1,6 @@
 {
-  "_SiteLayout-Bu9WxFMA.js": {
-    "file": "assets/SiteLayout-Bu9WxFMA.js",
+  "_SiteLayout-DkPMxsyD.js": {
+    "file": "assets/SiteLayout-DkPMxsyD.js",
     "name": "SiteLayout",
     "imports": [
       "resources/js/app.tsx",
@@ -19,7 +19,7 @@
     "name": "rolldown-runtime"
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-1LIhaJnK.js",
+    "file": "assets/app-YYK_xnjV.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -30,10 +30,11 @@
       "resources/js/pages/Error.tsx",
       "resources/js/pages/Features.tsx",
       "resources/js/pages/Home.tsx",
-      "resources/js/pages/HowTo.tsx"
+      "resources/js/pages/HowTo.tsx",
+      "resources/js/pages/ScrivenerAlternative.tsx"
     ],
     "css": [
-      "assets/app-asqAJhOS.css"
+      "assets/app-qKX3tieV.css"
     ]
   },
   "resources/js/pages/Error.tsx": {
@@ -46,29 +47,29 @@
     ]
   },
   "resources/js/pages/Features.tsx": {
-    "file": "assets/Features-CoqVQhkk.js",
+    "file": "assets/Features-D930kPkk.js",
     "name": "Features",
     "src": "resources/js/pages/Features.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-WkwZ5CU-.js",
-      "_SiteLayout-Bu9WxFMA.js",
+      "_SiteLayout-DkPMxsyD.js",
       "resources/js/app.tsx",
       "_jsx-runtime-BZi9cxqW.js"
     ]
   },
   "resources/js/pages/Home.tsx": {
-    "file": "assets/Home-C3a9dn34.js",
+    "file": "assets/Home-Cl22OBkU.js",
     "name": "Home",
     "src": "resources/js/pages/Home.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_SiteLayout-Bu9WxFMA.js",
+      "_SiteLayout-DkPMxsyD.js",
       "_jsx-runtime-BZi9cxqW.js"
     ]
   },
   "resources/js/pages/HowTo.tsx": {
-    "file": "assets/HowTo-9rArPzDC.js",
+    "file": "assets/HowTo-Iq7Jw4bo.js",
     "name": "HowTo",
     "src": "resources/js/pages/HowTo.tsx",
     "isDynamicEntry": true,
@@ -76,7 +77,17 @@
       "_rolldown-runtime-WkwZ5CU-.js",
       "resources/js/app.tsx",
       "_jsx-runtime-BZi9cxqW.js",
-      "_SiteLayout-Bu9WxFMA.js"
+      "_SiteLayout-DkPMxsyD.js"
+    ]
+  },
+  "resources/js/pages/ScrivenerAlternative.tsx": {
+    "file": "assets/ScrivenerAlternative-DZYkU4lc.js",
+    "name": "ScrivenerAlternative",
+    "src": "resources/js/pages/ScrivenerAlternative.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteLayout-DkPMxsyD.js",
+      "_jsx-runtime-BZi9cxqW.js"
     ]
   }
 }

@@ -40,6 +40,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             <footer className="border-t border-ink/10">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-ink-soft sm:flex-row">
                     <span className="font-serif text-lg text-ink">Wordmill</span>
+                    <SiteLink href="/scrivener-alternative" className="underline decoration-ink/20 underline-offset-4">
+                        Wordmill vs. Scrivener
+                    </SiteLink>
                     <SiteLink href="/how-to/reporting" className="underline decoration-ink/20 underline-offset-4">
                         Report a problem
                     </SiteLink>

@@ -14,7 +14,7 @@ SITE_URL="${SITE_URL%/}"
 SITE_HOST="${SITE_URL#*://}"
 DEST="$(cd .. && pwd)/site"
 PORT=8090
-PAGES="/ /features /how-to /how-to/writing /how-to/formatting /how-to/import-export /how-to/export-pdf /how-to/audio /how-to/versions /how-to/reporting"
+PAGES="/ /features /scrivener-alternative /how-to /how-to/writing /how-to/formatting /how-to/import-export /how-to/export-pdf /how-to/audio /how-to/versions /how-to/reporting"
 
 if [ -f public/hot ]; then
     echo "Stop 'laravel dev' first: public/hot makes pages load assets from the Vite dev server." >&2

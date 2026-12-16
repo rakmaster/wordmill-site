@@ -20,6 +20,14 @@ async fn the_home_page_has_search_and_social_metadata(app: Application) {
 }
 
 #[laravel::test]
+async fn the_scrivener_comparison_page_renders(app: Application) {
+    app.get("/scrivener-alternative")
+        .await
+        .assert_inertia()
+        .component("ScrivenerAlternative");
+}
+
+#[laravel::test]
 async fn how_to_guides_have_their_own_descriptions(app: Application) {
     app.get("/how-to/export-pdf")
         .await
