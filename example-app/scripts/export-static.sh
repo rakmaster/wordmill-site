@@ -69,7 +69,7 @@ curl -s -H "Host: $SITE_HOST" "http://127.0.0.1:$PORT/__static-export-not-found"
 
 # The export talks to the app over plain HTTP, so absolute URLs need the site's real scheme...
 find "$OUT" -name '*.html' | while IFS= read -r file; do
-    sed -e "s#http://$SITE_HOST#$SITE_URL#g" -e "s#http:\\/\\/$SITE_HOST#https:\\/\\/$SITE_HOST#g" "$file" > "$file.tmp"
+    sed -e "s#http://$SITE_HOST#$SITE_URL#g" -e "s#http:\\\\/\\\\/$SITE_HOST#https:\\\\/\\\\/$SITE_HOST#g" "$file" > "$file.tmp"
     mv "$file.tmp" "$file"
 done
 
