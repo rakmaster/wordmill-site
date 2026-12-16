@@ -1,4 +1,9 @@
+use laravel::head::schema::Thing;
 use laravel::head::{Head, OgImage};
+use serde_json::json;
+
+const SITE: &str = "https://wordmill.app";
+const RELEASES: &str = "https://github.com/rakmaster/wordmill/releases";
 
 pub fn home() -> Head {
     Head::new()
@@ -8,6 +13,7 @@ pub fn home() -> Head {
                 .alt("A knight on a donkey facing a windmill, in watercolor")
                 .size(1024, 1024),
         )
+        .schema(application())
 }
 
 pub fn features() -> Head {
@@ -16,4 +22,35 @@ pub fn features() -> Head {
          Word and ODT import, EPUB, PDF and manuscript export, front matter, character \
          and world notes, offline spelling and grammar checking, and audiobook drafts.",
     )
+}
+
+pub fn guides() -> Head {
+    Head::new().title("How-to guides").description(
+        "Step-by-step guides for Wordmill: writing and organizing a manuscript, formatting \
+         the book, importing and exporting, print PDFs, audiobook drafts, versions and backups.",
+    )
+}
+
+pub fn guide(title: &str, description: &str) -> Head {
+    Head::new().title(title).description(description)
+}
+
+fn application() -> Thing {
+    Thing::new("SoftwareApplication")
+        .set("name", "Wordmill")
+        .set("url", SITE)
+        .set(
+            "description",
+            "A desktop app for writing novels: outline, manuscript, characters and an ebook \
+             preview in one window, with offline spelling and grammar checking.",
+        )
+        .set("applicationCategory", "BusinessApplication")
+        .set("applicationSubCategory", "Novel-writing software")
+        .set("operatingSystem", "macOS 11 or later, Windows, Linux")
+        .set("downloadUrl", RELEASES)
+        .set("image", format!("{SITE}/images/wordmill-splash.jpg"))
+        .set(
+            "offers",
+            json!({ "@type": "Offer", "price": "0", "priceCurrency": "USD" }),
+        )
 }

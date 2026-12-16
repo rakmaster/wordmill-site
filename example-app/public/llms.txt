@@ -1,0 +1,31 @@
+# Wordmill
+
+> Wordmill is a native desktop app for writing novels, built in Rust, for macOS 11 or later, Windows and Linux. It keeps the outline, manuscript, characters and world notes in one window, previews the book as an ebook, checks spelling and grammar offline, and exports EPUB, PDF, Word and ODT. It is free to download and pre-1.0, so features and the book file format may still change.
+
+- Outline: parts, chapters and scenes in a draggable tree, with automatic chapter numbering.
+- Ebook preview: phone, e-reader and tablet layouts at several text sizes, with book styles for fonts, chapter headings and scene breaks.
+- Offline spelling and grammar checking; nothing is sent off the computer, and character and place names are not flagged.
+- Characters, background notes, plotlines, a Snowflake worksheet, cards and a timeline.
+- Import Word or ODT manuscripts; export EPUB, print-ready PDF, standard manuscript format (Word/ODT), Markdown and plain text.
+- Saved versions with side-by-side comparison and restore.
+- Optional full-cast audiobook drafts through the user's own ElevenLabs subscription.
+
+## Pages
+
+- [Home](https://wordmill.app/): overview and downloads
+- [Features](https://wordmill.app/features): a closer look at each feature with screenshots
+
+## How-to guides
+
+- [Writing](https://wordmill.app/how-to/writing): write and organize a manuscript
+- [Formatting](https://wordmill.app/how-to/formatting): preview and format a book
+- [Import and export](https://wordmill.app/how-to/import-export): bring manuscripts in and send them out
+- [Export PDF](https://wordmill.app/how-to/export-pdf): reading copies and print interiors
+- [Audio](https://wordmill.app/how-to/audio): audiobook drafts with ElevenLabs
+- [Versions and backup](https://wordmill.app/how-to/versions): save, compare and restore versions
+- [Report a problem](https://wordmill.app/how-to/reporting): send a bug report
+
+## Optional
+
+- [Downloads and release notes](https://github.com/rakmaster/wordmill/releases)
+- [Source code](https://github.com/rakmaster/wordmill)
