@@ -24,6 +24,15 @@ pub fn features() -> Head {
     )
 }
 
+pub fn scrivener_alternative() -> Head {
+    Head::new()
+        .exact_title("Wordmill vs. Scrivener: a free Scrivener alternative for Mac, Windows and Linux")
+        .description(
+            "How Wordmill compares with Scrivener for writing a novel: outlining, ebook preview, \
+             offline grammar checking, export and price. Free, and it runs on Linux.",
+        )
+}
+
 pub fn guides() -> Head {
     Head::new().title("How-to guides").description(
         "Step-by-step guides for Wordmill: writing and organizing a manuscript, formatting \

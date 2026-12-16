@@ -5,6 +5,9 @@ use crate::http::head;
 pub fn routes(route: &mut Router) {
     route.inertia("/", "Home").with_head(head::home());
     route.inertia("/features", "Features").with_head(head::features());
+    route
+        .inertia("/scrivener-alternative", "ScrivenerAlternative")
+        .with_head(head::scrivener_alternative());
 
     route.inertia("/how-to", "HowTo").with_head(head::guides());
     route.inertia("/how-to/writing", "HowTo").with_head(head::guide(
